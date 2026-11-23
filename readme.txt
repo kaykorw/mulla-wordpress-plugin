@@ -100,5 +100,5 @@ Mulla also calls your site's webhook URL (`/wp-json/mulla/v1/webhook`) to report
 
 == Changelog ==
 
-= 0.0.1 =
-* First release: WooCommerce payment method (classic and block checkout), Mulla Pay block and `[mulla_pay]` shortcode, signed webhooks with polling fallback, one-click webhook setup.
+= 0.1.0 =
+* First release: WooCommerce payment method (classic and block checkout), Mulla Pay block and `[mulla_pay]` shortcode, two payment flows (Mulla checkout page or phone number on your site), signed webhooks with polling fallback, one-click webhook setup.

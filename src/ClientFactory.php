@@ -58,7 +58,7 @@ final class ClientFactory
         try {
             return $this->client = new MullaClient($this->settings->secretKey(), $options);
         } catch (InvalidArgumentException $e) {
-            throw new NotConfiguredException(esc_html($e->getMessage()), 0, $e);
+            throw new NotConfiguredException(esc_html($e->getMessage()));
         }
     }
 

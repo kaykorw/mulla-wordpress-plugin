@@ -54,6 +54,10 @@ final class SettingsPage
     /**
      * Blank secret fields keep the saved value; keys are checked against the expected prefix.
      *
+     * Secrets are stored as entered (only surrounding whitespace and control characters are
+     * removed): sanitize_text_field() could alter them and break authentication or webhook
+     * signature verification. They are never echoed back into the page.
+     *
      * @param mixed $input
      * @return array<string, string>
      */
@@ -68,7 +72,8 @@ final class SettingsPage
         $clean['debug'] = !empty($input['debug']) ? 'yes' : 'no';
 
         foreach (self::SECRETS as $key) {
-            $value = trim(sanitize_text_field(wp_unslash((string) ($input[$key] ?? ''))));
+            $raw = $input[$key] ?? '';
+            $value = is_string($raw) ? trim((string) preg_replace('/[\x00-\x1F\x7F]/', '', $raw)) : '';
             $previous = is_string($saved[$key] ?? null) ? $saved[$key] : '';
 
             if (!empty($input['clear_' . $key])) {

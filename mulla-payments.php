@@ -26,8 +26,19 @@ defined('ABSPATH') || exit;
 define('MULLA_PAYMENTS_VERSION', '0.1.0'); // x-release-please-version
 define('MULLA_PAYMENTS_FILE', __FILE__);
 
+/** Bootstrap errors are shown only on the Plugins screen, to users who can manage plugins. */
+function mulla_payments_show_bootstrap_notice(): bool
+{
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+
+    return current_user_can('activate_plugins') && $screen !== null && in_array($screen->id, ['plugins', 'plugins-network'], true);
+}
+
 if (version_compare(PHP_VERSION, '8.1', '<')) {
     add_action('admin_notices', static function (): void {
+        if (!mulla_payments_show_bootstrap_notice()) {
+            return;
+        }
         echo '<div class="notice notice-error"><p>'
             . esc_html__('Mulla Payments requires PHP 8.1 or newer. Ask your host to upgrade PHP.', 'mulla-payments')
             . '</p></div>';
@@ -39,6 +50,9 @@ if (version_compare(PHP_VERSION, '8.1', '<')) {
 $mulla_payments_sdk = __DIR__ . '/vendor-prefixed/autoload.php';
 if (!is_file($mulla_payments_sdk)) {
     add_action('admin_notices', static function (): void {
+        if (!mulla_payments_show_bootstrap_notice()) {
+            return;
+        }
         echo '<div class="notice notice-error"><p>'
             . esc_html__('Mulla Payments is incomplete: the bundled SDK is missing. Reinstall the plugin from its release zip.', 'mulla-payments')
             . '</p></div>';

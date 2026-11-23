@@ -36,10 +36,6 @@ final class Plugin
 
     public function boot(): void
     {
-        add_action('init', function (): void {
-            load_plugin_textdomain('mulla-payments', false, dirname(plugin_basename($this->file)) . '/languages');
-        });
-
         $this->poller->register();
 
         $webhooks = new WebhookController($this->settings, $this->logger);
