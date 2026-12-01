@@ -208,12 +208,16 @@ final class WooCommerceModule
         return ['state' => 'pending', 'message' => __('Approve the payment on your phone: check for the Mobile Money prompt and enter your PIN.', 'mulla-payments')];
     }
 
+    /**
+     * Single-row lookup by exact charge id, limited to Mulla orders. Runs only when a webhook
+     * arrives or the status poller checks a payment, never on page views.
+     */
     public static function findOrder(string $chargeId): ?WC_Order
     {
         $orders = wc_get_orders([
             'limit' => 1,
             'payment_method' => Gateway::ID,
-            'meta_query' => [['key' => self::META_CHARGE_ID, 'value' => $chargeId]],
+            'meta_query' => [['key' => self::META_CHARGE_ID, 'value' => $chargeId]], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one-row lookup, see above.
         ]);
         $order = is_array($orders) ? ($orders[0] ?? null) : null;
 

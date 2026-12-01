@@ -54,6 +54,10 @@ final class SettingsPage
     /**
      * Blank secret fields keep the saved value; keys are checked against the expected prefix.
      *
+     * Secrets are stored as entered (only surrounding whitespace and control characters are
+     * removed): sanitize_text_field() could alter them and break authentication or webhook
+     * signature verification. They are never echoed back into the page.
+     *
      * @param mixed $input
      * @return array<string, string>
      */
@@ -68,7 +72,8 @@ final class SettingsPage
         $clean['debug'] = !empty($input['debug']) ? 'yes' : 'no';
 
         foreach (self::SECRETS as $key) {
-            $value = trim(sanitize_text_field(wp_unslash((string) ($input[$key] ?? ''))));
+            $raw = $input[$key] ?? '';
+            $value = is_string($raw) ? trim((string) preg_replace('/[\x00-\x1F\x7F]/', '', $raw)) : '';
             $previous = is_string($saved[$key] ?? null) ? $saved[$key] : '';
 
             if (!empty($input['clear_' . $key])) {
@@ -121,9 +126,9 @@ final class SettingsPage
             $client = $this->clients->client();
             $total = $client->charges->list(['limit' => 1])->total;
             $this->notice('success', sprintf(
-                /* translators: 1: test or live, 2: number of charges */
-                __('Connected to Mulla in %1$s mode. Your account has %2$d charge(s).', 'mulla-payments'),
-                $this->settings->mode(),
+                /* translators: 1: Sandbox or Production, 2: number of charges */
+                __('Connected to Mulla (%1$s). Your account has %2$d charge(s).', 'mulla-payments'),
+                Settings::modeLabel($this->settings->mode()),
                 $total,
             ));
         } catch (MullaException $e) {
@@ -173,6 +178,9 @@ final class SettingsPage
         if (str_contains($hook, self::SLUG) || ($screen !== null && $screen->post_type === 'mulla_payment')) {
             wp_enqueue_style('mulla-payments-admin', plugins_url('assets/css/mulla.css', $this->file), [], MULLA_PAYMENTS_VERSION);
         }
+        if (str_contains($hook, self::SLUG)) {
+            wp_enqueue_script('mulla-payments-settings', plugins_url('assets/js/admin-settings.js', $this->file), [], MULLA_PAYMENTS_VERSION, true);
+        }
     }
 
     /**
@@ -190,8 +198,9 @@ final class SettingsPage
         $value = $this->settings->get($key);
         $locked = $this->settings->isLocked($key);
         $name = Settings::OPTION . '[' . $key . ']';
+        $mode = str_starts_with($key, 'live_') ? 'live' : 'test';
         ?>
-        <tr>
+        <tr data-mulla-mode="<?php echo esc_attr($mode); ?>">
             <th scope="row"><label for="mulla-<?php echo esc_attr($key); ?>"><?php echo esc_html($label); ?></label></th>
             <td>
                 <?php if ($locked) : ?>

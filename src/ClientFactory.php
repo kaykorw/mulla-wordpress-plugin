@@ -43,22 +43,22 @@ final class ClientFactory
         }
 
         $options = [
+            'api_key' => $this->settings->secretKey(),
+            'environment' => $this->settings->mode(),
+            'base_url' => $this->settings->baseUrl(),
+            'webhook_secret' => $this->settings->webhookSecret(),
             'transport' => new WordPressTransport(),
-            'deviceId' => $this->deviceId(),
-            'appInfo' => 'mulla-wordpress/' . MULLA_PAYMENTS_VERSION . ' wordpress/' . get_bloginfo('version')
-                . (defined('WC_VERSION') ? ' woocommerce/' . WC_VERSION : ''),
+            'device_id' => $this->deviceId(),
+            'app_info' => ['name' => 'mulla-wordpress', 'version' => MULLA_PAYMENTS_VERSION],
             'logger' => $this->logger->sdkLogger(),
             'timeout' => 30,
-            'maxRetries' => 1,
+            'max_retries' => 1,
         ];
-        if ($this->settings->baseUrl() !== null) {
-            $options['baseUrl'] = $this->settings->baseUrl();
-        }
 
         try {
-            return $this->client = new MullaClient($this->settings->secretKey(), $options);
+            return $this->client = new MullaClient($options);
         } catch (InvalidArgumentException $e) {
-            throw new NotConfiguredException(esc_html($e->getMessage()), 0, $e);
+            throw new NotConfiguredException(esc_html($e->getMessage()));
         }
     }
 

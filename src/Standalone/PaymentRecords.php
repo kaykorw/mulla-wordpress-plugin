@@ -69,6 +69,10 @@ final class PaymentRecords
         return (int) $id;
     }
 
+    /**
+     * Single-row lookup by exact charge id, limited to this post type. Runs only when a webhook
+     * arrives or the status poller checks a payment, never on page views.
+     */
     public function findByCharge(string $chargeId): ?int
     {
         $ids = get_posts([
@@ -76,8 +80,8 @@ final class PaymentRecords
             'post_status' => 'any',
             'fields' => 'ids',
             'numberposts' => 1,
-            'meta_key' => '_mulla_charge_id',
-            'meta_value' => $chargeId,
+            'meta_key' => '_mulla_charge_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-row lookup, see above.
+            'meta_value' => $chargeId, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- one-row lookup, see above.
             'no_found_rows' => true,
         ]);
 
