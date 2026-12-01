@@ -3,6 +3,25 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0](https://github.com/kaykorw/mulla-wordpress-plugin/compare/v0.1.0...v0.2.0) (2026-12-01)
+
+
+### Features
+
+* refactor client options in ClientFactory for improved structure and clarity ([3a9d983](https://github.com/kaykorw/mulla-wordpress-plugin/commit/3a9d983469bc718615a0e9ef0ced0cf8483c41a9))
+* update plugin to support Sandbox and Production modes with corresponding UI changes ([995edb2](https://github.com/kaykorw/mulla-wordpress-plugin/commit/995edb20bce1e0c1566ab9f0a726e8c0de457b68))
+* update version to 0.1.0 and enhance documentation; improve error handling and add charge ID lookup methods ([74c92eb](https://github.com/kaykorw/mulla-wordpress-plugin/commit/74c92eb58398e24b94da4a3de9288c64ee78b461))
+
+
+### Bug Fixes
+
+* require mulla-php ^0.1.0 for the array-options MullaClient constructor ([25925d0](https://github.com/kaykorw/mulla-wordpress-plugin/commit/25925d0bdb19a5cae61ee306e69883ceef2a4c38))
+
+
+### Miscellaneous Chores
+
+* enhance plugin with Sandbox/Production modes and improve documentation ([ce32fd1](https://github.com/kaykorw/mulla-wordpress-plugin/commit/ce32fd1a29a92241def5488f7a4058ab98ae8a82))
+
 ## [0.1.0](https://github.com/kaykorw/mulla-wordpress-plugin/compare/v0.0.1...v0.1.0) (2026-11-19)
 
 
