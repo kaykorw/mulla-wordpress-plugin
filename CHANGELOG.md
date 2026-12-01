@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.1](https://github.com/kaykorw/mulla-wordpress-plugin/compare/v0.2.0...v0.2.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ci:** don't parse an empty release-please pr output when a release is created ([27f066b](https://github.com/kaykorw/mulla-wordpress-plugin/commit/27f066bc416afafaa50767948e6e3816ae75d476))
+* **ci:** don't parse an empty release-please pr output when a release… ([e4632a4](https://github.com/kaykorw/mulla-wordpress-plugin/commit/e4632a4e4fe8e677d081f3f401ca414989a09386))
+
 ## [0.2.0](https://github.com/kaykorw/mulla-wordpress-plugin/compare/v0.1.0...v0.2.0) (2026-12-01)
 
 
