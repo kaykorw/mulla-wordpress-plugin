@@ -30,7 +30,7 @@ jobs:
       - name: Sync readme.txt Stable tag on the release PR
         if: ${{ steps.release.outputs.pr }}
         env:
-          BRANCH: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
+          BRANCH: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
         run: |
           git clone --depth 1 --branch "$BRANCH" \
             "https://x-access-token:${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pr
